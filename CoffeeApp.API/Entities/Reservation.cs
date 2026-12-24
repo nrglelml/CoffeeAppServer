@@ -1,11 +1,8 @@
-﻿namespace CoffeeApp.API.Entities
+﻿using CoffeeApp.API.Entities.Enums;
+
+namespace CoffeeApp.API.Entities
 {
-    public enum ReservationStatus
-    {
-        Pending = 0,
-        Approved = 1,
-        Rejected = 2
-    }
+  
     public class Reservation
     {
         public int Id { get; set; }
