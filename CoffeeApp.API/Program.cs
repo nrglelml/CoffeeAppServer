@@ -3,6 +3,7 @@ using CoffeeApp.API.Entities;
 using CoffeeApp.API.Options;
 using CoffeeApp.API.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using System.Security.Claims;
@@ -76,6 +77,40 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
+
+
+using (var scope = app.Services.CreateScope())
+{
+    var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<AppRole>>();
+    var userManager = scope.ServiceProvider.GetRequiredService<UserManager<AppUser>>();
+
+    if (!await roleManager.RoleExistsAsync("Admin"))
+        await roleManager.CreateAsync(new AppRole { Name = "Admin" });
+
+    var userName = app.Configuration["AdminUser:UserName"];
+    var email = app.Configuration["AdminUser:Email"];
+    var password = app.Configuration["AdminUser:Password"];
+
+    if (!string.IsNullOrEmpty(userName) && !string.IsNullOrEmpty(password)
+        && await userManager.FindByNameAsync(userName) is null)
+    {
+        var admin = new AppUser
+        {
+            UserName = userName,
+            Email = email,
+            FirstName = "Site",
+            LastName = "Admin"
+        };
+
+        var result = await userManager.CreateAsync(admin, password);
+        if (!result.Succeeded)
+            throw new Exception(string.Join(", ", result.Errors.Select(e => e.Description)));
+
+        await userManager.AddToRoleAsync(admin, "Admin");
+    }
+}
+
+
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
