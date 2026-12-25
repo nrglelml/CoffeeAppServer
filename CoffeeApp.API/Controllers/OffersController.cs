@@ -1,10 +1,8 @@
 ﻿using CoffeeApp.API.Context;
 using CoffeeApp.API.DTOs.OfferDtos;
-using CoffeeApp.API.DTOs.WorkingHourDtos;
 using CoffeeApp.API.Entities;
 using Mapster;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
