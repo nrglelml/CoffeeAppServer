@@ -1,11 +1,8 @@
 ﻿using CoffeeApp.API.Context;
-using CoffeeApp.API.DTOs.ReservationDtos;
 using CoffeeApp.API.DTOs.SubscriberDtos;
 using CoffeeApp.API.Entities;
-using CoffeeApp.API.Entities.Enums;
 using Mapster;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
