@@ -21,12 +21,9 @@ namespace CoffeeApp.API.Services
         public async Task<string> GenerateTokenAsync(AppUser user)
         {
             var claims = new List<Claim> { 
-                //new Claim(ClaimTypes.Name,user.UserName),
-                new Claim("userName",user.UserName),
-                //new Claim(ClaimTypes.NameIdentifier,user.Id.ToString()),
-                new Claim("id",user.Id.ToString()),
-                //new Claim(ClaimTypes.Email,user.Email),
-                new Claim("email",user.Email),
+                new Claim(ClaimTypes.Name,user.UserName),
+                new Claim(ClaimTypes.NameIdentifier,user.Id.ToString()),
+                new Claim(ClaimTypes.Email,user.Email),
             };
 
             //kullanıcıya ait rolleri çekip claime ekleme işlemi

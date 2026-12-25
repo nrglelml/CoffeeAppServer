@@ -15,7 +15,7 @@ namespace CoffeeApp.API.Controllers
         [HttpGet]
         public async Task<IActionResult> GetTestimonials()
         {
-            var testimonials = await _context.Services
+            var testimonials = await _context.Testimonials
                 .ProjectToType<ResultTestimonialDto>()
                 .ToListAsync();
             return Ok(testimonials);

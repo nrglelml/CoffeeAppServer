@@ -12,7 +12,6 @@ namespace CoffeeApp.API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [AllowAnonymous]
     public class AuthController(UserManager<AppUser> _userManager,
                                 IJwtService _jwtService,
                                 IOptions<JwtOptions> jwtOptions) : ControllerBase
@@ -20,6 +19,7 @@ namespace CoffeeApp.API.Controllers
         private readonly JwtOptions _jwtOptions = jwtOptions.Value;
 
 
+        [AllowAnonymous]
         [HttpPost("login")]
         public async Task<IActionResult> Login(LoginUserDto dto)
         {
@@ -46,8 +46,7 @@ namespace CoffeeApp.API.Controllers
         [HttpPut("change-password")]
         public async Task<IActionResult> ChangePassword(ChangePasswordDto dto)
         {
-            var userId = User.FindFirstValue("id");
-            var user = userId is null ? null : await _userManager.FindByIdAsync(userId);
+            var user = await _userManager.GetUserAsync(User);
             if (user is null)
                 return Unauthorized();
 
@@ -58,5 +57,6 @@ namespace CoffeeApp.API.Controllers
             return NoContent();
         }
     }
+    
 
 }

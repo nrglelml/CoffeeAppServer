@@ -1,8 +1,7 @@
 ﻿namespace CoffeeApp.API.DTOs.CategoryDtos
 {
-    public class UpdateCategoryDto
+    public class UpdateCategoryDto:CreateCategoryDto
     {
         public int Id { get; set; }
-        public string Name { get; set; }
     }
 }

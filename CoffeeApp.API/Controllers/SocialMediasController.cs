@@ -16,7 +16,7 @@ namespace CoffeeApp.API.Controllers
         [HttpGet]
         public async Task<IActionResult> GetSocialMedia()
         {
-            var items = await _context.Services
+            var items = await _context.SocialMedias
                 .ProjectToType<ResultSocialMediaDto>()
                 .ToListAsync();
             return Ok(items);

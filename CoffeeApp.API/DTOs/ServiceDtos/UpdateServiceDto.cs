@@ -1,11 +1,8 @@
 ﻿namespace CoffeeApp.API.DTOs.ServiceDtos
 {
-    public class UpdateServiceDto
+    public class UpdateServiceDto:CreateServiceDto
     {
         public int Id { get; set; }
-        public string Title { get; set; }
-        public string Description { get; set; }
-        public string Icon { get; set; }
-        public string ImageUrl { get; set; }
+      
     }
 }
