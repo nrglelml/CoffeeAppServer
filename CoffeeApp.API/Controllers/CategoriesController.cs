@@ -1,6 +1,7 @@
 ﻿using CoffeeApp.API.Context;
 using CoffeeApp.API.DTOs.CategoryDtos;
 using CoffeeApp.API.Entities;
+using Mapster;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -14,8 +15,8 @@ namespace CoffeeApp.API.Controllers
         public async Task<IActionResult> GetCategories()
         {
             var categories = await _context.Categories
-                .Select(x => new ResultCategoryDto { Id = x.Id, Name = x.Name })
-                .ToListAsync();
+              .ProjectToType<ResultCategoryDto>()
+              .ToListAsync();
             return Ok(categories);
         }
 
@@ -27,12 +28,12 @@ namespace CoffeeApp.API.Controllers
             {
                 return NotFound();
             }
-            return Ok(new ResultCategoryDto { Id = category.Id, Name = category.Name });
+            return Ok(category.Adapt<ResultCategoryDto>());
         }
         [HttpPost]
         public async Task<IActionResult> CreateCategory(CreateCategoryDto category)
         {
-            await _context.Categories.AddAsync(new Category { Name = category.Name });
+            await _context.Categories.AddAsync(category.Adapt<Category>());
             await _context.SaveChangesAsync();
             return Ok();
         }
@@ -44,7 +45,7 @@ namespace CoffeeApp.API.Controllers
             {
                 return NotFound();
             }
-            existingCategory.Name = category.Name;
+            category.Adapt(existingCategory);
             await _context.SaveChangesAsync();
             return NoContent();
         }
